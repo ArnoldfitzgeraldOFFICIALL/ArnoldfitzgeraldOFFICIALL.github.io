@@ -202,22 +202,13 @@
       box-shadow: 0 0 12px rgba(242, 184, 48, 0.2);
       box-sizing: border-box;
     }
-
-    /* Hidden YouTube Player */
-    #yt-player {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
   </style>
 </head>
 <body>
 
   <div class="container">
     <div class="music-bar">
-      <span id="track-status">♪ FNaF 8-Bit Theme</span>
+      <span>♪ FNaF 8-Bit Theme</span>
       <button class="music-btn" id="play-btn" onclick="toggleMusic()">▶ PLAY</button>
     </div>
 
@@ -249,46 +240,21 @@
     <img class="footer-img" src="arnold.png.png" alt="Arnold Wide Banner">
   </div>
 
-  <div id="yt-player"></div>
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
 
   <script>
-    var player;
-    var isPlaying = false;
-
-    var tag = document.createElement('script');
-    tag.src = "https://youtube.com";
-    var firstScriptTag = document.getElementsByTagName('script')[0];
-    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player('yt-player', {
-        height: '1',
-        width: '1',
-        videoId: 'ASVM21xkxKc',
-        playerVars: {
-          'loop': 1,
-          'playlist': 'ASVM21xkxKc'
-        },
-        events: {
-          'onStateChange': function(event) {
-            if (event.data === YT.PlayerState.PLAYING) {
-              isPlaying = true;
-              document.getElementById('play-btn').innerText = '❚❚ PAUSE';
-            } else if (event.data === YT.PlayerState.PAUSED) {
-              isPlaying = false;
-              document.getElementById('play-btn').innerText = '▶ PLAY';
-            }
-          }
-        }
-      });
-    }
+    const audio = document.getElementById('bg-music');
+    const btn = document.getElementById('play-btn');
 
     function toggleMusic() {
-      if (!player) return;
-      if (isPlaying) {
-        player.pauseVideo();
+      if (audio.paused) {
+        audio.play();
+        btn.innerText = '❚❚ PAUSE';
       } else {
-        player.playVideo();
+        audio.pause();
+        btn.innerText = '▶ PLAY';
       }
     }
   </script>
