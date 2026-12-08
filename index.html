@@ -56,6 +56,35 @@
       animation: flicker 0.15s infinite;
     }
 
+    /* Retro Audio Bar */
+    .music-bar {
+      width: 100%;
+      background-color: #242117;
+      border: 3px solid #4a4531;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.65rem;
+      color: #c2b280;
+    }
+    .music-btn {
+      background-color: #4a4531;
+      color: #f2b830;
+      border: 2px solid #2b2416;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.65rem;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .music-btn:hover {
+      background-color: #f2b830;
+      color: #14130e;
+    }
+
     /* Top Banner */
     .banner {
       background-color: #4a4531;
@@ -173,11 +202,25 @@
       box-shadow: 0 0 12px rgba(242, 184, 48, 0.2);
       box-sizing: border-box;
     }
+
+    /* Hidden YouTube Player */
+    #yt-player {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
 
   <div class="container">
+    <div class="music-bar">
+      <span id="track-status">♪ FNaF 8-Bit Theme</span>
+      <button class="music-btn" id="play-btn" onclick="toggleMusic()">▶ PLAY</button>
+    </div>
+
     <div class="banner">
       <img src="icon.png.jfif" alt="Arnold Square Icon">
       <div class="banner-text">
@@ -191,10 +234,9 @@
 
     <div class="bio">
       <p>Arnold • he/they/it • 16</p>
-      <p class="kin">kin: arnold (fnaf sotm)</p>
-      <p>!! i block and hide freely !!</p>
+      <p class="kin">kin/ME IRL: arnold (fnaf sotm)</p>
       <p class="quote">"I just finished a 36-hour shift and I'm struggling to stay awake."</p>
-      <p>w2i! i dont bite &lt;: 3</p>
+      <p>"i wear the cheese, it does not wear me."</p>
     </div>
 
     <div class="links">
@@ -206,6 +248,50 @@
 
     <img class="footer-img" src="arnold.png.png" alt="Arnold Wide Banner">
   </div>
+
+  <div id="yt-player"></div>
+
+  <script>
+    var player;
+    var isPlaying = false;
+
+    var tag = document.createElement('script');
+    tag.src = "https://youtube.com";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('yt-player', {
+        height: '1',
+        width: '1',
+        videoId: 'ASVM21xkxKc',
+        playerVars: {
+          'loop': 1,
+          'playlist': 'ASVM21xkxKc'
+        },
+        events: {
+          'onStateChange': function(event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              document.getElementById('play-btn').innerText = '❚❚ PAUSE';
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              isPlaying = false;
+              document.getElementById('play-btn').innerText = '▶ PLAY';
+            }
+          }
+        }
+      });
+    }
+
+    function toggleMusic() {
+      if (!player) return;
+      if (isPlaying) {
+        player.pauseVideo();
+      } else {
+        player.playVideo();
+      }
+    }
+  </script>
 
 </body>
 </html>
